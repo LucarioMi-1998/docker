@@ -75,6 +75,12 @@
     }
 
     .hero-left {
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
       background: var(--green-dark);
       padding: 60px 56px 60px 64px;
       display: flex;
@@ -85,7 +91,7 @@
     }
 
     /* Diagonal right edge */
-    .hero-left::after {
+    .hero-left::after { display:none;
       content: '';
       position: absolute;
       right: -55px; top: 0; bottom: 0;
@@ -158,6 +164,7 @@
     @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.35;transform:scale(.7)} }
 
     .hero-title {
+      margin-bottom: 12px;
       font-family: var(--serif);
       font-size: clamp(36px, 5vw, 58px);
       font-weight: 600; line-height: 1.1;
@@ -165,6 +172,7 @@
     }
     .hero-title span { color: var(--beige-light); display: block; }
     .hero-desc {
+      margin-bottom: 12px;
       font-size: 14px; line-height: 1.7; color: var(--text-muted);
       max-width: 380px; margin-bottom: 40px;
     }
@@ -185,7 +193,15 @@
     }
 
     .hero-stats {
-      display: flex; gap: 32px; margin-top: 48px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+
+      width: 100%;
+
+      display: flex; gap: 32px; margin-top: 16px;
       padding-top: 36px; border-top: 1px solid rgba(255,255,255,.1);
     }
     .hs-val { font-family: var(--mono); font-size: 22px; font-weight: 300; color: var(--cream); line-height: 1; }
@@ -246,9 +262,27 @@
       line-height: 1.55;
       max-width: 190px;
     }
+    .feature-actions {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .feat-action {
+      cursor: pointer;
+      border-radius: 20px;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .feat-action:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,.035);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
+    }
+    .feat-action:active {
+      transform: translateY(0);
+    }
+
 
     /* ══════════════════════════════════════════════════ TILES ══ */
-    .tiles-section { padding: 0 32px 60px; margin-top: 6px; }
+    .tiles-section { padding: 18px 32px 34px; margin-top: 0; }
     .tiles-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -490,7 +524,7 @@
     #toast-dot { width: 5px; height: 5px; border-radius: 50%; background: #52c878; flex-shrink: 0; }
 
     .server-log {
-      margin: 22px 32px 28px;
+      margin: 4px 32px 28px;
       padding: 20px 22px;
       border-radius: 24px;
       background: rgba(0,0,0,.18);
@@ -518,13 +552,33 @@
       gap: 8px;
     }
     .server-log-controls {
+      display:flex; align-items:center; gap:8px;
       display: inline-flex;
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
       justify-content: flex-end;
     }
-    .server-log-active {
+    
+    .server-log-error-copy {
+      font-size: 10px;
+      color: rgba(255,120,120,.9);
+      background: rgba(255,80,80,.08);
+      border: 1px solid rgba(255,80,80,.25);
+      border-radius: 999px;
+      padding: 5px 10px;
+      cursor: pointer;
+      transition: all .2s ease;
+      font-family: var(--mono);
+      letter-spacing: .02em;
+    }
+    .server-log-error-copy:hover {
+      background: rgba(255,80,80,.14);
+      color: rgba(255,150,150,1);
+      transform: translateY(-1px);
+    }
+
+.server-log-active {
       font-size: 10px;
       color: rgba(232,240,234,.5);
       background: rgba(255,255,255,.05);
@@ -613,10 +667,16 @@
     /* ══════════════════════════════════════════════ RESPONSIVE ══ */
     @media(max-width:900px) {
       .hero { grid-template-columns: 1fr; min-height: auto; }
-      .hero-left { padding: 48px 32px; }
-      .hero-left::after { display: none; }
+      .hero-left {
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+ padding: 48px 32px; }
+      .hero-left::after { display:none; display: none; }
       .feature-banner {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         margin: 0 16px 18px;
         padding: 18px;
         gap: 8px;
@@ -635,7 +695,7 @@
     }
     @media(max-width:560px) {
       .feature-banner {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: 1fr;
         padding: 14px;
         gap: 8px;
       }
@@ -655,9 +715,24 @@
         font-size: 10px;
         line-height: 1.45;
       }
-      .hero-stats { gap: 18px; }
-      .hero-title { font-size: 32px; }
-      .hero-left { padding: 40px 24px; }
+      .hero-stats {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+
+      width: 100%;
+ gap: 18px; }
+      .hero-title {
+      margin-bottom: 12px; font-size: 32px; }
+      .hero-left {
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+ padding: 40px 24px; }
       .dm-metrics { grid-template-columns: repeat(2,1fr); }
       .dm-actions { grid-template-columns: repeat(2,1fr); }
       .tiles-grid {
@@ -702,7 +777,7 @@
 
 <!-- ══════════════════════════════════════════════════════ HERO ══ -->
 <section class="hero">
-  <div class="hero-left">
+  <div class="hero-left"><div class="hero-inner">
     <div class="live-bar">
       <div class="live-dot"></div>
       192.168.1.100 &nbsp;·&nbsp; DXP2800 online
@@ -711,17 +786,7 @@
       UGREEN
       <span>Docker Hub</span>
     </h1>
-    <p class="hero-desc">
-      Dein lokales NAS-Dashboard. Container verwalten, Apps starten und System-Metriken in Echtzeit — alles an einem Ort.
-    </p>
-    <div class="hero-actions">
-      <button class="hero-btn" onclick="document.getElementById('apps-anchor').scrollIntoView({behavior:'smooth'})">
-        Apps anzeigen &nbsp;↓
-      </button>
-      <button class="hero-btn" onclick="openSettings()">
-        ⚙ Einstellungen
-      </button>
-    </div>
+    
     <div class="hero-stats">
       <div class="hs-item">
         <div class="hs-val"><span id="cpu-hero">18</span><em>%</em></div>
@@ -743,64 +808,6 @@
   </div>
   
 </section>
-
-<!-- ═══════════════════════════════════════════ FEATURE BANNER ══ -->
-<div id="apps-anchor"></div>
-<div class="server-log">
-  <div class="server-log-header">
-    <div class="server-log-title">
-      <span class="log-dot"></span>
-      <span id="server-log-title">Container Logs</span>
-    </div>
-    <div class="server-log-controls">
-      <button class="log-scope-switch container" id="log-scope-switch" onclick="toggleLogScope()" aria-label="Log-Anzeige umschalten">
-        <span class="log-scope-switch-track">
-          <span class="log-scope-option container">Container</span>
-          <span class="log-scope-option nas">NAS</span>
-        </span>
-      </button>
-      <div class="server-log-active" id="server-log-active">Aktiv: Portainer</div>
-    </div>
-  </div>
-  <div class="server-log-body" id="server-log-body"></div>
-</div>
-<div class="feature-banner">
-  <div class="feat-divider"></div>
-  <div class="feat-divider"></div>
-  <div class="feat-divider"></div>
-
-  <div class="feat-item">
-    <div class="feat-icon">
-      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
-    </div>
-    <div class="feat-title">5 Apps aktiv</div>
-    <div class="feat-desc">Portainer, Nextcloud, Jellyfin, Home Assistant und Dockge aktiv.</div>
-  </div>
-
-  <div class="feat-item">
-    <div class="feat-icon">
-      <svg viewBox="0 0 24 24"><path d="M12 2L4 6.5v11L12 22l8-4.5v-11L12 2z"/><path d="M12 7l5 2.8v5.4L12 18l-5-2.8V9.8L12 7z"/></svg>
-    </div>
-    <div class="feat-title">3 Compose Stacks</div>
-    <div class="feat-desc">Media, Cloud und Smarthome sauber per Compose verwaltet.</div>
-  </div>
-
-  <div class="feat-item">
-    <div class="feat-icon">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-    </div>
-    <div class="feat-title">Live Metriken</div>
-    <div class="feat-desc">CPU, RAM und Netzwerk live mit kompaktem Überblick.</div>
-  </div>
-
-  <div class="feat-item">
-    <div class="feat-icon">
-      <svg viewBox="0 0 24 24"><polyline points="4,7 8,11 4,15"/><line x1="9" y1="15" x2="19" y2="15"/></svg>
-    </div>
-    <div class="feat-title">Shell-Zugriff</div>
-    <div class="feat-desc">Direkter Shell-Zugriff auf den DXP2800 für Docker-Befehle.</div>
-  </div>
-</div>
 
 <!-- ════════════════════════════════════════════════ APP TILES ══ -->
 <div class="tiles-section">
@@ -951,6 +958,59 @@
     </div>
 
   </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════ FEATURE BANNER ══ -->
+
+
+<div class="feature-banner feature-actions">
+  <div class="feat-item feat-action" onclick="openComposeManager()">
+    <div class="feat-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2L4 6.5v11L12 22l8-4.5v-11L12 2z"/><path d="M12 7l5 2.8v5.4L12 18l-5-2.8V9.8L12 7z"/></svg>
+    </div>
+    <div class="feat-title">Compose Stacks</div>
+    <div class="feat-desc">Stacks öffnen, prüfen und später direkt mit Dockge oder Compose verdrahten.</div>
+  </div>
+
+  <div class="feat-item feat-action" onclick="openShellAccess()">
+    <div class="feat-icon">
+      <svg viewBox="0 0 24 24"><polyline points="4,7 8,11 4,15"/><line x1="9" y1="15" x2="19" y2="15"/></svg>
+    </div>
+    <div class="feat-title">Shell-Zugriff</div>
+    <div class="feat-desc">Terminal öffnen, Docker-Befehle testen und später live an deine NAS koppeln.</div>
+  </div>
+
+  <div class="feat-item feat-action" onclick="openGlobalSettings()">
+    <div class="feat-icon">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1 1 0 0 0 .2 1.1l.1.1a1.7 1.7 0 0 1 0 2.4l-.1.1a1.7 1.7 0 0 1-2.4 0l-.1-.1a1 1 0 0 0-1.1-.2 1 1 0 0 0-.6.9V20a1.7 1.7 0 0 1-1.7 1.7h-.2A1.7 1.7 0 0 1 11.8 20v-.2a1 1 0 0 0-.6-.9 1 1 0 0 0-1.1.2l-.1.1a1.7 1.7 0 0 1-2.4 0l-.1-.1a1.7 1.7 0 0 1 0-2.4l.1-.1a1 1 0 0 0 .2-1.1 1 1 0 0 0-.9-.6H6a1.7 1.7 0 0 1-1.7-1.7v-.2A1.7 1.7 0 0 1 6 10.8h.2a1 1 0 0 0 .9-.6 1 1 0 0 0-.2-1.1l-.1-.1a1.7 1.7 0 0 1 0-2.4l.1-.1a1.7 1.7 0 0 1 2.4 0l.1.1a1 1 0 0 0 1.1.2 1 1 0 0 0 .6-.9V4A1.7 1.7 0 0 1 12.8 2.3h.2A1.7 1.7 0 0 1 14.7 4v.2a1 1 0 0 0 .6.9 1 1 0 0 0 1.1-.2l.1-.1a1.7 1.7 0 0 1 2.4 0l.1.1a1.7 1.7 0 0 1 0 2.4l-.1.1a1 1 0 0 0-.2 1.1 1 1 0 0 0 .9.6h.2A1.7 1.7 0 0 1 21.5 11v.2A1.7 1.7 0 0 1 19.8 13h-.2a1 1 0 0 0-.9.6Z"/>
+      </svg>
+    </div>
+    <div class="feat-title">Einstellungen</div>
+    <div class="feat-desc">Allgemeine NAS- und Dashboard-Einstellungen zentral vorbereiten und später verdrahten.</div>
+  </div>
+</div>
+
+<div class="server-log">
+  <div class="server-log-header">
+    <div class="server-log-title">
+      <span class="log-dot"></span>
+      <span id="server-log-title">Container Logs</span>
+    </div>
+    <div class="server-log-controls">
+      <div class="server-log-error-copy" onclick="copyErrorLogs()">⚠ Export</div>
+      <button class="log-scope-switch container" id="log-scope-switch" onclick="toggleLogScope()" aria-label="Log-Anzeige umschalten">
+        <span class="log-scope-switch-track">
+          <span class="log-scope-option container">Container</span>
+          <span class="log-scope-option nas">NAS</span>
+        </span>
+      </button>
+      <div class="server-log-active" id="server-log-active">Aktiv: Portainer</div>
+    </div>
+  </div>
+  <div class="server-log-body" id="server-log-body"></div>
 </div>
 
 <!-- ══════════════════════════════════════════════ OVERLAY ══ -->
@@ -1391,6 +1451,44 @@
   function openSettings(){
     toast('Globales NAS-Setup folgt nach dem ersten Boot.');
   }
+  function openComposeManager(){
+    const dockge = getAppConfig('dockge');
+    const url = resolveAppUrl(dockge);
+    if(dockge && dockge.enabled && url){
+      window.open(url, '_blank', 'noopener');
+      return;
+    }
+    toast('Compose-Manager vorbereitet – später z. B. mit Dockge oder Compose-UI verknüpfen.');
+  }
+
+  function openShellAccess(){
+    openTerm();
+    toast('Shell-Zugriff geöffnet.');
+  }
+
+
+  function copyErrorLogs(){
+    const el = document.getElementById('server-log-body');
+    if(!el) return;
+
+    const lines = Array.from(el.querySelectorAll('.server-log-line'))
+      .map(node => node.innerText.trim())
+      .filter(line => /\[(WARN|ERR|ERROR)\]/i.test(line));
+
+    if(!lines.length){
+      toast('Keine Fehlerzeilen im aktuellen Log');
+      return;
+    }
+
+    navigator.clipboard.writeText(lines.join('\n'));
+    toast('Fehlerzeilen kopiert');
+  }
+
+  function openGlobalSettings(){
+    openSettings();
+    toast('Allgemeine Einstellungen geöffnet.');
+  }
+
   function closeTerm(){
     document.getElementById('term-modal').classList.remove('open');
     if(!detailOpen)document.getElementById('overlay').classList.remove('show');
