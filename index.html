@@ -208,18 +208,44 @@
         linear-gradient(255deg, rgba(255,255,255,.03) 0%, transparent 30%);
       pointer-events: none;
     }
-    .feat-divider { display: none; }
+    .feat-divider {
+      position: absolute;
+      top: 18px;
+      bottom: 18px;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(255,255,255,.09) 18%, rgba(255,255,255,.09) 82%, transparent);
+    }
+    .feat-divider:nth-of-type(1) { left: 25%; }
+    .feat-divider:nth-of-type(2) { left: 50%; }
+    .feat-divider:nth-of-type(3) { left: 75%; }
 
-    .feat-item { padding: 12px 20px 12px 16px; position: relative; z-index: 2; }
+    .feat-item {
+      padding: 18px 22px 16px;
+      position: relative;
+      z-index: 2;
+      min-width: 0;
+    }
     .feat-icon {
-      width: 40px; height: 40px; border-radius: 50%;
-      border: 1.5px solid rgba(255,255,255,.25);
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,.22);
       display: flex; align-items: center; justify-content: center;
-      margin-bottom: 16px; background: rgba(255,255,255,.06);
+      margin-bottom: 14px; background: rgba(255,255,255,.05);
     }
     .feat-icon svg { width: 18px; height: 18px; stroke: rgba(255,255,255,.75); fill: none; stroke-width: 1.5; }
-    .feat-title { font-size: 13px; font-weight: 600; color: var(--cream); margin-bottom: 8px; letter-spacing: -.01em; }
-    .feat-desc { font-size: 11px; color: rgba(232,240,234,.5); line-height: 1.65; }
+    .feat-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--cream);
+      margin-bottom: 8px;
+      letter-spacing: -.01em;
+      white-space: nowrap;
+    }
+    .feat-desc {
+      font-size: 11px;
+      color: rgba(232,240,234,.62);
+      line-height: 1.55;
+      max-width: 190px;
+    }
 
     /* ══════════════════════════════════════════════════ TILES ══ */
     .tiles-section { padding: 0 32px 60px; margin-top: 6px; }
@@ -230,10 +256,15 @@
     }
 
     .tile {
-      border-radius: 22px; padding: 32px 28px 28px;
-      cursor: pointer; position: relative; overflow: hidden;
+      border-radius: 22px;
+      padding: 28px 24px 22px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
       transition: transform .24s cubic-bezier(.22,.68,0,1.2), box-shadow .24s ease, filter .24s ease;
-      display: flex; flex-direction: column; min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      min-height: 192px;
       border: 1px solid rgba(255,255,255,.08);
       box-shadow:
         0 18px 40px rgba(0,0,0,.24),
@@ -337,11 +368,11 @@
     .tile-icon-wrap.icon-light svg { stroke: var(--icon-white); }
     .tile-icon-wrap.icon-dark svg { stroke: var(--icon-olive-dark); }
     .tile-name {
-      font-size: 16px; font-weight: 600; color: rgba(255,255,255,.95);
+      font-size: 15px; font-weight: 600; color: rgba(255,255,255,.95);
       margin-bottom: 6px; letter-spacing: -.01em; position: relative; z-index: 2;
     }
     .tile-sub {
-      font-size: 11.5px; color: rgba(255,255,255,.5); line-height: 1.6;
+      font-size: 11px; color: rgba(255,255,255,.54); line-height: 1.52;
       flex: 1; position: relative; z-index: 2;
     }
     .tile-metric { margin-top: 14px; position: relative; z-index: 2; }
@@ -582,22 +613,88 @@
     /* ══════════════════════════════════════════════ RESPONSIVE ══ */
     @media(max-width:900px) {
       .hero { grid-template-columns: 1fr; min-height: auto; }
-      .hero-right { min-height: 260px; }
       .hero-left { padding: 48px 32px; }
       .hero-left::after { display: none; }
-      .feature-banner { grid-template-columns: repeat(2,1fr); margin: 0 16px; }
-      .tiles-grid { grid-template-columns: repeat(2,1fr); }
+      .feature-banner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin: 0 16px 18px;
+        padding: 18px;
+        gap: 8px;
+      }
+      .feat-divider { display: none; }
+      .feat-item {
+        padding: 16px 14px 14px;
+        border-radius: 18px;
+        background: rgba(255,255,255,.035);
+      }
+      .feat-title { white-space: normal; font-size: 13px; }
+      .feat-desc { max-width: none; font-size: 10.5px; }
+      .tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
       .tiles-section { padding: 0 16px 40px; }
+      .tile { min-height: 182px; padding: 24px 20px 20px; }
     }
     @media(max-width:560px) {
-      .tiles-grid { grid-template-columns: 1fr; gap: 10px; }
-      .feature-banner { grid-template-columns: 1fr; padding: 20px; }
-      .feat-divider { display: none; }
+      .feature-banner {
+        grid-template-columns: 1fr 1fr;
+        padding: 14px;
+        gap: 8px;
+      }
+      .feat-item {
+        padding: 14px 12px;
+      }
+      .feat-icon {
+        width: 38px;
+        height: 38px;
+        margin-bottom: 10px;
+      }
+      .feat-title {
+        font-size: 12px;
+        margin-bottom: 6px;
+      }
+      .feat-desc {
+        font-size: 10px;
+        line-height: 1.45;
+      }
       .hero-stats { gap: 18px; }
       .hero-title { font-size: 32px; }
       .hero-left { padding: 40px 24px; }
       .dm-metrics { grid-template-columns: repeat(2,1fr); }
       .dm-actions { grid-template-columns: repeat(2,1fr); }
+      .tiles-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .tile {
+        min-height: 168px;
+        padding: 20px 16px 18px;
+        border-radius: 20px;
+      }
+      .tile-icon-wrap {
+        width: 46px;
+        height: 46px;
+        margin-bottom: 14px;
+      }
+      .tile-icon-wrap svg {
+        width: 20px;
+        height: 20px;
+      }
+      .tile-name {
+        font-size: 14px;
+      }
+      .tile-sub {
+        font-size: 10px;
+        line-height: 1.4;
+      }
+      .tile-foot {
+        margin-top: 14px;
+      }
+      .tile-port, .tile-status, .tm-label, .tm-val {
+        font-size: 9px;
+      }
+      .tile-arrow {
+        width: 26px;
+        height: 26px;
+      }
     }
   </style>
 </head>
@@ -677,7 +774,7 @@
       <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
     </div>
     <div class="feat-title">5 Apps aktiv</div>
-    <div class="feat-desc">Container laufen stabil. Portainer, Nextcloud, Jellyfin, Home Assistant und Dockge.</div>
+    <div class="feat-desc">Portainer, Nextcloud, Jellyfin, Home Assistant und Dockge aktiv.</div>
   </div>
 
   <div class="feat-item">
@@ -685,7 +782,7 @@
       <svg viewBox="0 0 24 24"><path d="M12 2L4 6.5v11L12 22l8-4.5v-11L12 2z"/><path d="M12 7l5 2.8v5.4L12 18l-5-2.8V9.8L12 7z"/></svg>
     </div>
     <div class="feat-title">3 Compose Stacks</div>
-    <div class="feat-desc">Media, Cloud, Smarthome — übersichtlich per docker-compose.yml verwaltet.</div>
+    <div class="feat-desc">Media, Cloud und Smarthome sauber per Compose verwaltet.</div>
   </div>
 
   <div class="feat-item">
@@ -693,7 +790,7 @@
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
     </div>
     <div class="feat-title">Live Metriken</div>
-    <div class="feat-desc">CPU, RAM und Netzwerk live aktualisiert. Sparklines für schnellen Überblick.</div>
+    <div class="feat-desc">CPU, RAM und Netzwerk live mit kompaktem Überblick.</div>
   </div>
 
   <div class="feat-item">
@@ -701,7 +798,7 @@
       <svg viewBox="0 0 24 24"><polyline points="4,7 8,11 4,15"/><line x1="9" y1="15" x2="19" y2="15"/></svg>
     </div>
     <div class="feat-title">Shell-Zugriff</div>
-    <div class="feat-desc">Direkter Terminal-Zugriff auf deinen DXP2800. Docker-Befehle sofort ausführen.</div>
+    <div class="feat-desc">Direkter Shell-Zugriff auf den DXP2800 für Docker-Befehle.</div>
   </div>
 </div>
 
